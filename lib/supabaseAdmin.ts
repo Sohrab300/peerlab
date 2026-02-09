@@ -1,12 +1,9 @@
 import { createClient } from "@supabase/supabase-js";
 
+// Use only on server — ensure NODE bundler tree-shakes or that code never runs client-side.
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL!;
-const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY!;
+const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY!;
 
-if (!url || !serviceRoleKey) {
-  throw new Error("Missing Supabase admin env variables. Check .env.local");
-}
-
-export const supabaseAdmin = createClient(url, serviceRoleKey, {
-  // Using a server client: don't expose this to the browser.
+export const supabaseAdmin = createClient(url, serviceKey, {
+  auth: { persistSession: false },
 });
